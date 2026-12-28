@@ -146,19 +146,26 @@ class DailySessionTests(unittest.TestCase):
         self.assertIn("daily_data.js", page)
         self.assertIn("daily.js", page)
         self.assertIn("daily-scroll-tools", page)
-        self.assertIn("daily.js?v=unified-table1", page)
-        for header in ("Ticker", "Market / Type", "Announcement", "Ex-date / Event", "Record", "Pay",
-                       "Amount / Term", "Currency", "Status", "Conf.", "Change", "Details"):
+        self.assertIn("daily.js?v=simplicity1", page)
+        for header in ("Ticker", "CA type", "Announcement", "Ex-date / Event", "Record", "Pay",
+                       "Amount / Term", "Currency", "Status", "Conf.", "Details"):
             self.assertIn(header, page)
+        for label in ("CA events detected", "Basket", "Result", "Detected events", "Upcoming dates", "Review"):
+            self.assertIn(label, page)
+        self.assertNotIn("GT-FREE", page)
+        self.assertNotIn("evidence-bound", page)
+        self.assertNotIn("Primary ·", page)
         self.assertIn('src="ubs-logo.svg"', page)
         self.assertIn('alt="UBS"', page)
+        self.assertIn("<title>UBS · US Daily Watch</title>", page)
         self.assertIn('src="ubs-logo.svg"', index)
+        self.assertIn("<title>UBS · Corporate Actions Evidence</title>", index)
         self.assertTrue((root / "webapp/ubs-logo.svg").exists())
         self.assertIn(".brand-logo", (root / "webapp/styles.css").read_text(encoding="utf-8"))
         js = (root / "webapp/daily.js").read_text(encoding="utf-8")
         self.assertIn("wireTableScroll", js)
         self.assertIn("event.shiftKey", js)
-        for token in ("market-type", "date-cell", 'class="expand"', "function amountTerm", "function eventDate", "TYPE_LABEL"):
+        for token in ("date-cell", 'class="expand"', "function amountTerm", "function eventDate", "function renderSummary"):
             self.assertIn(token, js)
         self.assertNotIn("keyFields", js)
 

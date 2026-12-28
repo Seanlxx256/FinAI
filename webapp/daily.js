@@ -10,26 +10,6 @@
     return s.length > 180 ? s.slice(0, 177) + "…" : s;
   };
   const statusLabel = (s) => ({READY: "Ready", REVIEW: "Review", AWAITING_SIGNOFF: "Awaiting signoff", UNKNOWN: "Unknown"}[s] || s || "—");
-  const changeLabel = (s) => ({NEW: "New", UPDATED: "Updated", UNCHANGED: "Unchanged"}[s] || s || "—");
-  // Same compact type labels / row taxonomy as the benchmark overview table.
-  const TYPE_LABEL = {
-    REGULAR_CASH_DIVIDEND: "Regular Cash Div",
-    SPECIAL_CASH_DIVIDEND: "Special Cash Div",
-    RETURN_OF_CAPITAL: "Return of Capital",
-    STOCK_SPLIT_REVERSE: "Stock Split / Rev",
-    STOCK_OR_BONUS_DIVIDEND: "Stock / Bonus Div",
-    BUYBACK_OR_TENDER: "Buyback / Tender",
-    MERGER_AND_ACQUISITION: "Merger & Acq",
-    DEMERGER_OR_SPIN_OFF: "Demerger / Spin-off",
-    RIGHTS_ISSUE: "Rights Issue",
-    DELISTING: "Delisting",
-    TRADING_SUSPENSION: "Trading Suspension",
-    CASH_DIVIDEND: "Cash Dividend",
-    STOCK_SPLIT: "Stock Split",
-    MERGER: "Merger",
-    SPIN_OFF: "Spin-off",
-    OTHER_CORPORATE_ACTION: "Other CA",
-  };
   const STATUS_TONE = {READY: "verified", REVIEW: "indicative", AWAITING_SIGNOFF: "indicative", UNKNOWN: "blocked"};
   const CONF_TIP = {
     HIGH: "High confidence|All applicable required fields are present with direct evidence.|Still requires the normal review / signoff state.",
@@ -73,9 +53,9 @@
   const requestedScope = new URLSearchParams(location.search).get("scope");
   if (["daily","production","lifecycle","all"].includes(requestedScope)) $("#data-scope").value = requestedScope;
   if (!history.length) {
-    dateSel.innerHTML = '<option value="">No daily session yet</option>';
+    dateSel.innerHTML = '<option value="">No sessions</option>';
   } else {
-    dateSel.innerHTML = history.map((h) => `<option value="${esc(h.us_session_date)}">${esc(h.us_session_date)} · ${esc(h.status)} · ${esc((h.summary || {}).events || 0)} events</option>`).join("");
+    dateSel.innerHTML = history.map((h) => `<option value="${esc(h.us_session_date)}">${esc(h.us_session_date)}</option>`).join("");
   }
 
   const validDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
@@ -83,6 +63,14 @@
     const q = new URLSearchParams(window.location.search).get("date");
     currentDate = validDay(q) ? q : (DATA.latest_session || (history[0] || {}).us_session_date || "");
     if (dateSel) dateSel.value = currentDate;
+  }
+  function syncDateOptions() {
+    const dates = [...new Set([...(currentDate ? [currentDate] : []), ...history.map((h) => h.us_session_date)])]
+      .filter(Boolean).sort().reverse();
+    dateSel.innerHTML = dates.length
+      ? dates.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join("")
+      : '<option value="">No sessions</option>';
+    dateSel.value = dates.includes(currentDate) ? currentDate : "";
   }
 
   const str = (v) => (v == null || typeof v === "object") ? "" : String(v).trim();
@@ -203,12 +191,11 @@
 
   function filterEvents(events) {
     const ticker = ($("#d-f-ticker").value || "").trim().toUpperCase();
-    const type = $("#d-f-type").value, status = $("#d-f-status").value, change = $("#d-f-change").value;
+    const type = $("#d-f-type").value, status = $("#d-f-status").value;
     return events.filter((e) => {
       if (ticker && !String(e.ticker || "").toUpperCase().includes(ticker)) return false;
       if (type && e.action_type !== type) return false;
       if (status && e.status !== status) return false;
-      if (change && e.change !== change) return false;
       return true;
     });
   }
@@ -217,18 +204,21 @@
     if (!snap) return;
     const events = snap.events || [];
     const rows = filterEvents(events);
-    $("#d-row-count").textContent = `${rows.length} / ${events.length} events`;
+    $("#d-row-count").textContent = rows.length === events.length
+      ? `${events.length} ${events.length === 1 ? "event" : "events"}`
+      : `${rows.length} of ${events.length} events`;
     $("#d-empty").hidden = rows.length > 0;
+    $("#d-empty").textContent = events.length ? "No events match the current filters." : "No events detected in this session.";
     $("#d-rows").innerHTML = rows.map((e) => {
       const k = `${e.event_key || "event"}-${events.indexOf(e)}`;
       const isOpen = selected.has(k);
       const f = e.fields || {};
       const ev = eventDate(e);
       const amount = amountTerm(e);
-      const type = TYPE_LABEL[e.action_type] || labelFor(e.action_type);
+      const type = labelFor(e.action_type);
       const rec = dateStr(f.record_date);
       const pay = payDate(e);
-      return `<tr data-expand="${esc(k)}"><td class="ticker">${esc(e.ticker)}</td><td class="market-type"><span class="mk">UNITED STATES</span><span class="event-sub">${esc(type)}</span></td><td class="date-cell">${dateStr(e.announcement_date) ? esc(dateStr(e.announcement_date)) : "—"}</td><td class="date-cell">${ev.date ? esc(ev.date) : "—"}${ev.date && ev.label ? `<span class="event-sub">${esc(ev.label)}</span>` : ""}</td><td class="date-cell">${rec ? esc(rec) : "—"}</td><td class="date-cell">${pay ? esc(pay) : "—"}</td><td class="num">${amount ? esc(amount) : "—"}</td><td>${esc(currencyOf(e))}</td><td>${statusBadge(e)}</td><td>${confidenceCell(e)}</td><td><span class="change-text ${esc(e.change || "")}">${esc(changeLabel(e.change))}</span></td><td class="details-col"><button class="expand" type="button" data-toggle="${esc(k)}" aria-label="Toggle details" title="${isOpen ? "Hide" : "Show"} fields, evidence and sources">${isOpen ? "−" : "+"}</button></td></tr>${isOpen ? `<tr class="detail-row"><td colspan="12">${detailHtml(e)}</td></tr>` : ""}`;
+      return `<tr data-expand="${esc(k)}"><td class="ticker">${esc(e.ticker)}</td><td>${esc(type)}</td><td class="date-cell">${dateStr(e.announcement_date) ? esc(dateStr(e.announcement_date)) : "—"}</td><td class="date-cell">${ev.date ? esc(ev.date) : "—"}${ev.date && ev.label ? `<span class="event-sub">${esc(ev.label)}</span>` : ""}</td><td class="date-cell">${rec ? esc(rec) : "—"}</td><td class="date-cell">${pay ? esc(pay) : "—"}</td><td class="num">${amount ? esc(amount) : "—"}</td><td>${esc(currencyOf(e))}</td><td>${statusBadge(e)}</td><td>${confidenceCell(e)}</td><td class="details-col"><button class="expand" type="button" data-toggle="${esc(k)}" aria-label="Toggle details" title="${isOpen ? "Hide" : "Show"} fields, evidence and sources">${isOpen ? "−" : "+"}</button></td></tr>${isOpen ? `<tr class="detail-row"><td colspan="11">${detailHtml(e)}</td></tr>` : ""}`;
     }).join("");
     document.querySelectorAll("[data-toggle]").forEach((btn) => {
       btn.addEventListener("click", (ev) => {
@@ -261,10 +251,9 @@
       && r.event.ticker.toUpperCase().includes(ticker) && (!type.value || type.value === r.event.action_type));
     $("#lf-days").disabled = !!date;
     $("#lf-coverage").textContent = sessions.length
-      ? `As of ${currentDate} · ${countLabel(sessions.length, "complete snapshot")}, ${sessions[0]} to ${sessions.at(-1)}. Only collected days are covered. Windows include the query date. Select a milestone date to override the window.`
-      : "No complete pool snapshots through this date. Imported records provide targeted coverage only.";
-    $("#lf-coverage").textContent += ` Imported calendar records: ${calendar.records.filter(r=>r.event.legacy).length}. Dataset namespaces remain separate; matching across datasets requires review. Unreviewed agent candidates are shown only when enabled and are not approved for price adjustment.`;
-    $("#lf-summary").textContent = `${countLabel(new Set(visible.map(r=>r.event.ticker)).size, "ticker")} · ${countLabel(new Set(visible.map(r=>r.event)).size, "corporate action")} · ${countLabel(visible.length, "milestone")} · ${countLabel(undated, "undated observation")} across the pool`;
+      ? `As of ${currentDate} · ${countLabel(sessions.length, "session")} collected`
+      : "No sessions collected yet.";
+    $("#lf-summary").textContent = `${countLabel(new Set(visible.map(r => r.event)).size, "event")} · ${countLabel(visible.length, "date")}`;
     $("#d-upcoming-empty").hidden = visible.length > 0;
     $("#d-upcoming").innerHTML = visible.map(({event:e, date, days, day, field}) =>
       `<tr><td><b>${esc(date)}</b></td><td>+${days}</td><td class="ticker">${esc(e.ticker)}</td><td>${esc(labelFor(e.action_type))}</td><td>${esc(labelFor(field))}</td><td><a href="?date=${esc(day)}&amp;scope=${esc($("#data-scope").value)}">${esc(day)}</a></td><td>${esc(statusLabel(e.status))}</td></tr>`).join("");
@@ -280,11 +269,11 @@
       return v == null || !String(v).trim() || /^(UNRESOLVED|UNKNOWN|MISSING|NOT_DISCLOSED|CONFLICT)/.test(st || "")
         || /^\[(NOT_|UNRESOLVED|UNKNOWN|MISSING)/.test(String(v)) || (typeof v === "object" && !Object.keys(v).length);
     });
-    if (!required.length) missing.push("field contract");
-    if (e.legacy) missing.push("archived reference; current verification needed");
-    if (e.publication_review_required) missing.push("agent candidate; quality review required");
-    if (e.changes?.length) missing.push("conflicting terms: " + e.changes.join(", "));
-    if (!adjustment) missing.push("adjustment date");
+    if (!required.length) missing.push("required fields unknown");
+    if (e.legacy) missing.push("archived record");
+    if (e.publication_review_required) missing.push("needs review");
+    if (e.changes?.length) missing.push("conflicting values: " + e.changes.join(", "));
+    if (!adjustment) missing.push("ex-date / effective date");
     if (!e.sources?.some(s => /^https?:\/\//.test(s.url))) missing.push("source");
     const key = "daily-review-v1:" + JSON.stringify([DATA.basket_id, day, e.event_key, e.fields, e.field_status, e.sources, e.issues, e.status, e.changes, e.carried]);
     let decision;
@@ -301,28 +290,32 @@
   function renderDesk() {
     const date = $("#desk-day").value, ticker = $("#desk-ticker").value.trim().toUpperCase();
     const state = $("#desk-state").value;
-    const records = calendar.records.map(reviewInfo);
+    const scope = $("#desk-scope") ? $("#desk-scope").value : "current";
+    const records = calendar.records.filter(r => scope === "all" || r.day === currentDate).map(reviewInfo);
     const visible = records.filter(r => (!date || r.adjustment === date) && r.event.ticker.includes(ticker)
       && (!state || (state === "verified" ? r.checked : state === "blocked" ? r.missing.length : !r.checked)))
       .sort((a,b) => (a.adjustment || "z").localeCompare(b.adjustment || "z"));
     const approved = visible.filter(r=>r.checked);
     const pending = records.filter(r=>!r.checked);
-    $("#desk-count").textContent = `${visible.length} shown · ${approved.length} checked in view · Pool review queue: ${pending.length} pending, ${pending.filter(r=>!r.adjustment).length} without adjustment date, ${pending.filter(r=>r.adjustment && r.adjustment <= currentDate).length} due or overdue`;
-    $("#desk-list").innerHTML = visible.map((r,i) => {
+    $("#desk-count").textContent = `${visible.length} ${visible.length === 1 ? "event" : "events"} shown · ${approved.length} reviewed · ${pending.length} pending`;
+    $("#desk-list").innerHTML = visible.length ? visible.map((r,i) => {
       const {event:e, missing, checked, decision, adjustment} = r;
-      const label = checked ? "Checked locally" : missing.length ? "Blocked · " + missing.map(labelFor).join(", ") : "Manual check required";
+      const label = checked ? "Reviewed"
+        : missing.length === 1 && missing[0] === "needs review" ? "Needs review"
+        : missing.length ? "Missing: " + missing.map(labelFor).join(", ")
+        : "Ready to review";
       return `<details class="review-item"><summary><b>${esc(e.ticker)}</b><strong>${esc(adjustment || "Undated")}</strong>
         <span>${esc(labelFor(e.action_type))}</span><span class="${checked ? "" : "alert"}">${esc(label)}</span></summary>
         ${detailHtml(e)}${historyHtml(r)}
-        ${decision ? `<p>Last local decision · ${esc(decision.by)} · ${esc(decision.at)} · ${esc(decision.note)}</p>` : ""}
+        ${decision ? `<p>Last review · ${esc(decision.by)} · ${esc(decision.at)} · ${esc(decision.note)}</p>` : ""}
         <form data-review="${i}">
           ${!checked ? r.required.map(k=>`<label><input type="checkbox" required> ${esc(labelFor(k))} · ${esc(fmt(e.fields?.[k]))} (${esc(labelFor(e.field_status?.[k] || "unknown"))})</label>`).join("") : ""}
           <label>Reviewer <input name="reviewer" required maxlength="80" pattern=".*\\S.*"></label>
-          <label>Evidence check / reason <input name="note" required maxlength="500" pattern=".*\\S.*"></label>
-          <button class="btn ghost" ${missing.length ? "disabled" : ""}>${checked ? "Reopen" : "Verify selected terms"}</button>
+          <label>Notes <input name="note" required maxlength="500" pattern=".*\\S.*"></label>
+          <button class="btn ghost" ${missing.length ? "disabled" : ""}>${checked ? "Reopen" : "Mark reviewed"}</button>
           <span role="status"></span>
         </form></details>`;
-    }).join("");
+    }).join("") : `<div class="empty">No events to review${scope === "current" ? " in this session" : ""}.</div>`;
     document.querySelectorAll("form[data-review]").forEach(form => {
       form.onsubmit = ev => {
         ev.preventDefault();
@@ -387,69 +380,105 @@
     $("#d-tickers").textContent = list || "No per-ticker data.";
   }
 
+  const RUN_STATUS = {COMPLETE: "Complete", PARTIAL: "Partial", FAILED: "Failed", SAMPLE: "Sample"};
+  function renderSummary(snap) {
+    const eventsCard = $("#d-summary-events-card");
+    const resultCard = $("#d-summary-result-card");
+    eventsCard.classList.remove("alert", "ok");
+    resultCard.classList.remove("alert", "ok");
+    $("#d-summary-status").textContent = "No data";
+    $("#d-summary-basket").textContent = history.map((h) => (h.summary || {}).pool).find((v) => v != null) ?? "—";
+    $("#d-summary-events").textContent = "—";
+    $("#d-summary-events-sub").textContent = "No snapshot";
+    $("#d-summary-result").textContent = "No data";
+    $("#d-summary-result-sub").textContent = "";
+    if (!snap) return;
+    const s = snap.summary || {};
+    const events = snap.events || [];
+    const eventCount = s.events != null ? s.events : events.length;
+    const reviewCount = events.filter((e) => e.status !== "READY").length;
+    const pool = s.pool != null ? s.pool : (snap.per_ticker || []).length;
+    const status = snap.status || "";
+    const attempted = s.attempted != null ? s.attempted : pool;
+    const completed = s.completed != null ? s.completed : pool;
+    const failed = s.failed != null ? s.failed : Math.max(0, attempted - completed);
+    let result;
+    if (status && status !== "COMPLETE") {
+      result = {label: "Incomplete", sub: failed ? `${failed} ${failed === 1 ? "stock" : "stocks"} not processed` : "Run not complete", tone: "alert"};
+    } else if (!eventCount) {
+      result = {label: "No events", sub: "Nothing to review", tone: "ok"};
+    } else if (!reviewCount) {
+      result = {label: "Ready", sub: `${eventCount} ${eventCount === 1 ? "event" : "events"} ready`, tone: "ok"};
+    } else {
+      result = {label: "Review required", sub: `${reviewCount} ${reviewCount === 1 ? "event" : "events"} pending review`, tone: "alert"};
+    }
+    $("#d-summary-status").textContent = RUN_STATUS[status] || status || "—";
+    $("#d-summary-basket").textContent = pool != null ? pool : "—";
+    $("#d-summary-events").textContent = eventCount;
+    $("#d-summary-events-sub").textContent = "in this session";
+    if (eventCount > 0) eventsCard.classList.add("alert");
+    $("#d-summary-result").textContent = result.label;
+    $("#d-summary-result-sub").textContent = result.sub;
+    if (result.tone) resultCard.classList.add(result.tone);
+  }
+
   function render() {
-    $("#d-query").value = currentDate;
-        imported = archiveSelection();
+    syncDateOptions();
+    $("#d-query").value = currentDate || "";
+    imported = archiveSelection();
     const snapshots = $("#data-scope").value === "lifecycle" ? {} : DATA.snapshots || {};
     calendar = dailyCalendar(snapshots, currentDate, DATA.basket_id, imported, $("#lf-candidates").checked);
     renderArchive();
     renderUpcoming();
     renderDesk(); renderPool();
     snap = (DATA.snapshots || {})[currentDate] || null;
+    renderSummary(snap);
     if (!snap) {
-      $("#d-hero-date").textContent = currentDate || "—";
-      $("#d-hero-events").textContent = "—";
       $("#d-status").textContent = "NO DATA";
       $("#d-status").className = "daily-status SAMPLE";
       $("#d-basket").textContent = DATA.basket_id || "us-daily-watch-v1";
-      $("#d-basket-foot").textContent = DATA.basket_id || "us-daily-watch-v1";
+      const fallbackPool = history.map((h) => (h.summary || {}).pool).find((v) => v != null);
+      $("#d-basket-foot").textContent = fallbackPool != null ? `${fallbackPool} US stocks` : (DATA.basket_id || "us-daily-watch-v1");
       $("#d-generated").textContent = "";
       $("#d-note").textContent = (DATA.note || "") + " No snapshot for this date. Missing coverage does not mean zero announcements.";
-      $("#d-kpis").innerHTML = "";
       $("#d-rows").innerHTML = "";
       $("#d-empty").hidden = false;
-      $("#d-empty").textContent = currentDate ? `No snapshot. Collect locally with python tools/run_ca_daily_batch.py --as-of ${currentDate} or start tools/serve_ca_daily.py.` : "Choose a date to collect.";
+      $("#d-empty").textContent = currentDate ? `No data for ${currentDate}.` : "Choose a date.";
       $("#d-row-count").textContent = "No data";
       $("#d-coverage").innerHTML = "";
       $("#d-tickers").textContent = "";
       return;
     }
-    $("#d-empty").textContent = "No events match this session/filter.";
     const s = snap.summary || {};
-    $("#d-hero-date").textContent = snap.us_session_date || "—";
-    $("#d-hero-events").textContent = s.events != null ? s.events : (snap.events || []).length;
     const st = $("#d-status");
     st.textContent = snap.status || "—";
     st.className = "daily-status " + (snap.status || "SAMPLE");
     $("#d-basket").textContent = `${snap.basket_id || DATA.basket_id || ""} · ${s.pool != null ? s.pool : "?"} tickers`;
-    $("#d-basket-foot").textContent = `${snap.basket_id || DATA.basket_id || ""} · ${s.pool != null ? s.pool : "?"} US tickers`;
+    $("#d-basket-foot").textContent = s.pool != null ? `${s.pool} US stocks` : (snap.basket_id || DATA.basket_id || "");
     $("#d-generated").textContent = snap.generated_at ? `generated ${snap.generated_at}` : "";
     const note = (DATA.note || "") + (snap.quality_note ? " Quality review: " + snap.quality_note : "");
     $("#d-note").textContent = note;
-    const kpis = [
-      ["attempted", `${s.attempted != null ? s.attempted : "—"}${s.pool ? " / " + s.pool : ""}`, "tickers"],
-      ["completed", s.completed != null ? s.completed : "—", "workers"],
-      ["events", s.events != null ? s.events : (snap.events || []).length, "observed"],
-      ["new", s.new_events != null ? s.new_events : "—", "new since prior"],
-      ["updated", s.updated_events != null ? s.updated_events : "—", "updated"],
-      ["review", (snap.events || []).filter((e) => e.status !== "READY").length, "needs review/signoff"]
-    ];
-    $("#d-kpis").innerHTML = kpis.map(([k, b, sub]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(k)} · ${esc(sub)}</span></div>`).join("");
     const events = snap.events || [];
     const types = Array.from(new Set(events.map((e) => e.action_type))).sort();
     const states = Array.from(new Set(events.map((e) => e.status))).sort();
-    const changes = Array.from(new Set(events.map((e) => e.change))).sort();
     const fill = (sel, vals) => { const el = $(sel); const cur = el.value; el.innerHTML = '<option value="">All</option>' + vals.map((v) => `<option value="${esc(v)}">${esc(labelFor(v))}</option>`).join(""); el.value = vals.includes(cur) ? cur : ""; };
-    fill("#d-f-type", types); fill("#d-f-status", states); fill("#d-f-change", changes);
+    fill("#d-f-type", types); fill("#d-f-status", states);
+    $("#d-empty").textContent = events.length ? "No events match the current filters." : "No events detected in this session.";
     renderRows(); renderCoverage();
   }
 
-  ["d-f-ticker", "d-f-type", "d-f-status", "d-f-change"].forEach((id) => {
+  ["d-f-ticker", "d-f-type", "d-f-status"].forEach((id) => {
     const el = $("#" + id); if (el) el.addEventListener("input", renderRows);
   });
   $("#d-reset").addEventListener("click", () => {
-    ["d-f-ticker", "d-f-type", "d-f-status", "d-f-change"].forEach((id) => { $("#" + id).value = ""; });
+    ["d-f-ticker", "d-f-type", "d-f-status"].forEach((id) => { $("#" + id).value = ""; });
     renderRows();
+  });
+  document.querySelectorAll(".daily-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".daily-nav a").forEach((x) => x.classList.remove("active"));
+      link.classList.add("active");
+    });
   });
   function navigate(day) {
     if (!validDay(day)) return;
@@ -472,10 +501,11 @@
     $("#lf-days").value = "all";
     renderUpcoming();
   };
-  for (const sel of ["#desk-day", "#desk-ticker", "#desk-state"]) $(sel).oninput = renderDesk;
+  for (const sel of ["#desk-day", "#desk-ticker", "#desk-state", "#desk-scope"]) $(sel).oninput = renderDesk;
   for (const sel of ["#pool-q","#pool-filter"]) $(sel).oninput = renderPool;
   $("#desk-clear").onclick = () => {
     for (const sel of ["#desk-day", "#desk-ticker", "#desk-state"]) $(sel).value = "";
+    if ($("#desk-scope")) $("#desk-scope").value = "current";
     renderDesk();
   };
   $("#lf-candidates").onchange = render;

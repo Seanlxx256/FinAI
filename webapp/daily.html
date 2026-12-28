@@ -3,10 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FinAI · US Daily Watch</title>
+<title>UBS · US Daily Watch</title>
 <link rel="stylesheet" href="styles.css?v=dac4ae49b5">
 <style>
-.daily-hero .hero-side{align-items:flex-end}
+.daily-head{padding:30px 0 20px}
+.daily-head h1{margin:0 0 6px;font-size:34px;line-height:1.12}
+.daily-head .lede{max-width:none;font-size:15px;color:var(--muted)}
+.daily-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 16px}
+.summary-card{background:var(--white);padding:20px 22px 18px;min-width:0}
+.summary-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.summary-value{display:block;font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+.summary-select{display:block;width:100%;min-width:0;font-family:var(--sans);font-size:31px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:var(--ink);background:transparent;border:0;padding:0;margin:8px 0 4px;cursor:pointer;outline:none;border-radius:0}
+.summary-select:focus-visible{box-shadow:0 0 0 2px var(--red)}
+.summary-sub{display:block;font-size:13px;color:var(--muted)}
+.summary-result{font-size:28px;line-height:1.15;letter-spacing:0}
+.summary-card.alert .summary-value,.summary-card.alert .summary-result{color:var(--red)}
+.summary-card.ok .summary-value,.summary-card.ok .summary-result{color:var(--green)}
+.daily-nav{display:flex;gap:26px;align-items:center;border-bottom:1px solid var(--line);margin:0 0 4px}
+.daily-nav a{border-bottom:2px solid transparent;padding:11px 0 9px;margin-bottom:-1px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.daily-nav a:hover,.daily-nav a.active{color:var(--ink);border-color:var(--red)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.section-count{font-size:12px;color:var(--muted)}
+.help{margin:8px 0 2px;font-size:12px;color:var(--muted)}
+.help summary{cursor:pointer;color:var(--muted)}
+.help summary:hover{color:var(--ink)}
+.help p{margin:8px 0 0;max-width:980px;line-height:1.55}
+.daily-details{margin:36px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;scroll-margin-top:80px}
+.daily-details>summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.daily-details>summary:hover{color:var(--ink)}
+.daily-details[open]>summary{color:var(--ink);margin-bottom:14px}
+.daily-admin{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;padding:4px 0 12px}
+.daily-admin label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.daily-admin select{min-width:170px}
+.daily-admin-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12px;color:var(--muted);padding-bottom:4px}
+.daily-details .daily-section{border-top:1px solid var(--line);margin-top:16px;padding-top:22px}
 .daily-status{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--ink);margin-left:8px}
 .daily-status.COMPLETE{background:var(--ink);color:#fff}
 .daily-status.PARTIAL{background:var(--amber);border-color:var(--amber);color:#111}
@@ -14,10 +44,11 @@
 .daily-status.FAILED{background:var(--red);border-color:var(--red);color:#fff}
 .daily-controls{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;padding:22px 0 12px;border-bottom:1px solid var(--line)}
 .daily-controls label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.daily-controls label.checkbox-label{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);padding-bottom:9px}
 .daily-controls select{min-width:170px}
 .daily-controls .spacer{flex:1}
 .daily-note{font-size:12px;color:var(--muted);padding:12px 0}
-.daily-section{padding:26px 0 8px}
+.daily-section{padding:26px 0 8px;scroll-margin-top:80px}
 .daily-section h2{font-size:16px;letter-spacing:.04em;margin:0 0 4px}
 .daily-section h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
 .daily-table{min-width:1100px!important}
@@ -31,10 +62,6 @@
 .daily-table tbody tr.detail-row:hover{background:var(--white)}
 .daily-table tbody tr.detail-row td{padding:0 12px 18px 12px;background:var(--white)}
 .daily-table .conf-num{font-size:13px;letter-spacing:.04em}
-.daily-table .change-text{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
-.daily-table .change-text.NEW{color:var(--ink);font-weight:700}
-.daily-table .change-text.UPDATED{color:var(--red)}
-.daily-table .change-text.UNCHANGED{color:var(--muted)}
 .detail-box{display:grid;grid-template-columns:1.32fr .68fr;gap:24px;padding:14px 0 6px;border-top:1px solid var(--line)}
 .detail-box h4{margin:0 0 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .kv{width:100%;border-collapse:collapse;min-width:0}
@@ -52,7 +79,9 @@
 details.raw{margin-top:10px}
 details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);padding:12px;border:1px solid var(--line);max-height:360px;overflow:auto}
 .footer-note{padding:30px 0 50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
-@media(max-width:900px){.detail-box{grid-template-columns:1fr}.coverage-grid{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.daily-hero .hero-side{align-items:flex-start}}
+@media(max-width:1100px){.daily-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.detail-box{grid-template-columns:1fr}.coverage-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.daily-summary{grid-template-columns:1fr}.daily-head h1{font-size:28px}.daily-nav{gap:18px;overflow-x:auto}.summary-value{font-size:34px}}
 .review-item{padding:12px 0;border-bottom:1px solid var(--line)}
 .review-item summary{cursor:pointer;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .review-item summary b{min-width:72px}
@@ -80,79 +109,71 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
   </div>
 </header>
 <main class="wrap">
-  <section class="hero daily-hero">
-    <div>
-      <p class="eyebrow">GT-FREE · US SESSION · FIRST-PARTY EVIDENCE</p>
-      <h1>US Daily Watch</h1>
-      <p class="lede">Daily corporate-action observation for the frozen US pool. Primary view: new announcements observed in the selected US session. Secondary view: ex-date, record, payment and effective dates coming up. No benchmark GT, no offline repairs.</p>
+  <section class="daily-head">
+    <h1>US Daily Watch</h1>
+    <p class="lede">Corporate actions detected in the US session.</p>
+  </section>
+
+  <section class="daily-summary" aria-label="Snapshot summary">
+    <div class="summary-card">
+      <label class="summary-label" for="d-date">US session</label>
+      <select id="d-date" class="summary-select" aria-label="US session"></select>
+      <span class="summary-sub" id="d-summary-status">—</span>
     </div>
-    <div class="hero-side">
-      <div class="hero-stat"><span id="d-hero-date">—</span><small>US SESSION DATE</small></div>
-      <div class="hero-stat red"><span id="d-hero-events">—</span><small>EVENTS OBSERVED</small></div>
+    <div class="summary-card">
+      <span class="summary-label">Basket</span>
+      <b class="summary-value" id="d-summary-basket">—</b>
+      <span class="summary-sub">US stocks</span>
+    </div>
+    <div class="summary-card" id="d-summary-events-card">
+      <span class="summary-label">CA events detected</span>
+      <b class="summary-value" id="d-summary-events">—</b>
+      <span class="summary-sub" id="d-summary-events-sub">in this session</span>
+    </div>
+    <div class="summary-card" id="d-summary-result-card">
+      <span class="summary-label">Result</span>
+      <b class="summary-value summary-result" id="d-summary-result">—</b>
+      <span class="summary-sub" id="d-summary-result-sub"></span>
     </div>
   </section>
 
-  <div class="daily-controls">
-    <label>US session
-      <select id="d-date"></select>
-    </label>
-    <label>Query date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="d-query"></label>
-    <button class="btn ghost" id="d-latest">Latest snapshot</button>
-    <a href="#lookforward">Lookforward ↓</a>
-    <a href="#desk">Desk review ↓</a>
-    <a href="#pool">Ticker pool ↓</a>
-    <label>Data scope<select id="data-scope">
-      <option value="daily">Full-pool snapshots + legacy daily</option>
-      <option value="production">Full-pool snapshots only</option>
-      <option value="lifecycle">Lifecycle validation archive</option>
-      <option value="all">All archives, including historical benchmarks</option>
-    </select></label>
-    <a href="#archive">Coverage &amp; archive ↓</a>
-    <label>Status
-      <span id="d-status" class="daily-status">—</span>
-    </label>
-    <label>Basket
-      <span id="d-basket" class="muted" style="padding:8px 0">—</span>
-    </label>
-    <span class="spacer"></span>
-    <span id="d-generated" class="muted"></span>
-  </div>
-  <p class="daily-note" id="d-note"></p>
+  <nav class="daily-nav" aria-label="Sections">
+    <a href="#events" class="active">Detected events</a>
+    <a href="#lookforward">Upcoming dates</a>
+    <a href="#desk">Review</a>
+  </nav>
 
-  <div id="d-run" hidden><label>Optional ticker <input id="d-single" placeholder="Blank = full pool" maxlength="15"></label> <button id="d-fetch" class="btn ghost">Collect selected date</button> <span role="status" id="d-progress"></span><div id="d-preview"></div></div>
-  <section class="kpis" id="d-kpis"></section>
-
-  <section class="daily-section">
-    <h2>Primary · New announcements observed</h2>
-    <p class="muted">Rows are events observed in this US session from the blind ticker+date loop. All values are evidence-bound predictions and require the normal signoff/review state; this is not a benchmark accuracy score.</p>
+  <section class="daily-section" id="events">
+    <div class="section-head">
+      <h2>Detected events</h2>
+      <span id="d-row-count" class="section-count"></span>
+    </div>
     <div class="toolbar" style="position:static;padding:14px 0 10px">
       <div class="filters">
         <label>Ticker<input id="d-f-ticker" type="search" placeholder="e.g. MSFT"></label>
         <label>CA type<select id="d-f-type"><option value="">All</option></select></label>
         <label>Status<select id="d-f-status"><option value="">All</option></select></label>
-        <label>Change<select id="d-f-change"><option value="">All</option></select></label>
         <button id="d-reset" class="btn ghost" type="button">Reset</button>
       </div>
-      <div class="toolbar-side"><span id="d-row-count" class="muted"></span></div>
     </div>
     <div class="table-wrap">
       <table class="daily-table" aria-label="Daily corporate actions">
         <thead><tr>
-          <th>Ticker</th><th>Market / Type</th><th>Announcement</th><th>Ex-date / Event</th><th>Record</th><th>Pay</th><th class="num">Amount / Term</th><th>Currency</th><th>Status</th><th>Conf.</th><th>Change</th><th class="details-col">Details</th>
+          <th>Ticker</th><th>CA type</th><th>Announcement</th><th>Ex-date / Event</th><th>Record</th><th>Pay</th><th class="num">Amount / Term</th><th>Currency</th><th>Status</th><th>Conf.</th><th class="details-col">Details</th>
         </tr></thead>
         <tbody id="d-rows"></tbody>
       </table>
-      <div id="d-empty" class="empty" hidden>No events match this session/filter.</div>
+      <div id="d-empty" class="empty" hidden>No events detected in this session.</div>
     </div>
   </section>
 
-  <section class="daily-section">
-    <h2 id="lookforward">Lookforward · Announced corporate actions</h2>
+  <section class="daily-section" id="lookforward">
+    <h2>Upcoming dates</h2>
     <p class="muted" id="lf-coverage"></p>
     <div class="daily-controls">
-      <label><input id="lf-candidates" type="checkbox" checked style="width:auto;height:auto">Show unreviewed agent candidates</label>
-      <label>Window<select id="lf-days"><option value="7">7 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="90">90 days</option><option value="all" selected>All known dates</option></select></label>
-      <label>Exact event date<input id="lf-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en"></label>
+      <label class="checkbox-label"><input id="lf-candidates" type="checkbox" checked style="width:auto;height:auto">Include unreviewed events</label>
+      <label>Within<select id="lf-days"><option value="7">7 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="90">90 days</option><option value="all" selected>All dates</option></select></label>
+      <label>Date<input id="lf-date" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en"></label>
       <label>Ticker<input id="lf-ticker" type="search" placeholder="All tickers"></label>
       <label>CA type<select id="lf-type"></select></label>
       <button id="lf-reset" class="btn ghost">Reset</button>
@@ -160,38 +181,58 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <p id="lf-summary" aria-live="polite"></p>
     <div class="table-wrap">
       <table style="min-width:820px">
-        <thead><tr><th>Date</th><th>Days ahead</th><th>Ticker</th><th>CA type</th><th>Milestone</th><th>Observed</th><th>Review state</th></tr></thead>
+        <thead><tr><th>Date</th><th>Days ahead</th><th>Ticker</th><th>CA type</th><th>Date type</th><th>Session</th><th>Status</th></tr></thead>
         <tbody id="d-upcoming"></tbody>
       </table>
-      <div id="d-upcoming-empty" class="empty" hidden>No matching dates in the available observations.</div>
+      <div id="d-upcoming-empty" class="empty" hidden>No upcoming dates.</div>
     </div>
   </section>
 
-  <section class="daily-section">
-    <h2 id="desk">Trading desk · Adjustment review</h2>
-    <p class="muted">Use ex-date or market effective date, with split effective date as a fallback. Payment, record and announcement dates alone do not establish an adjustment. Check required terms and evidence before review export. Decisions stay in this browser and apply only to the reviewed version. No trading instructions are sent.</p>
+  <section class="daily-section" id="desk">
+    <h2>Review</h2>
+    <p class="muted">Confirm the key details before using an event. Decisions stay in this browser.</p>
+    <details class="help"><summary>Review rules</summary><p>Use ex-date or market effective date, with split effective date as a fallback. Payment, record and announcement dates alone do not establish an adjustment. Check required terms and evidence before review export. Decisions stay in this browser and apply only to the reviewed version. No trading instructions are sent.</p></details>
     <div class="daily-controls">
-      <label>Adjustment date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="desk-day"></label>
+      <label>Date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="desk-day"></label>
       <label>Ticker<input type="search" id="desk-ticker" placeholder="All tickers"></label>
-      <label>Queue<select id="desk-state"><option value="">All observations</option><option value="pending">Needs review</option><option value="blocked">Missing terms / date</option><option value="verified">Manually checked</option></select></label>
+      <label>Scope<select id="desk-scope"><option value="current" selected>This session</option><option value="all">All sessions</option></select></label>
+      <label>Show<select id="desk-state"><option value="">All events</option><option value="pending">Needs review</option><option value="blocked">Missing details</option><option value="verified">Reviewed</option></select></label>
       <button class="btn ghost" id="desk-clear">Reset</button>
-      <button class="btn" id="desk-save" disabled>Export checked rows</button>
+      <button class="btn" id="desk-save" disabled>Export reviewed</button>
     </div>
     <p id="desk-count" aria-live="polite"></p>
     <div id="desk-list"></div>
   </section>
-  <section class="daily-section">
-    <h2 id="pool">Ticker pool · Published terms</h2>
-    <p class="muted">Includes tickers with no observed schedule. Expand a ticker to see the latest disclosed fields and prior observations. Counts cover collected complete snapshots only.</p>
+
+  <details class="daily-details" id="data-details">
+    <summary>Data details &amp; coverage</summary>
+    <div class="daily-details-body">
+    <div class="daily-admin">
+      <label>Go to date<input type="text" inputmode="numeric" placeholder="YYYY-MM-DD" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" autocomplete="off" lang="en" id="d-query"></label>
+      <button class="btn ghost" id="d-latest">Latest snapshot</button>
+      <label>Data scope<select id="data-scope">
+        <option value="daily">Full-pool snapshots + legacy daily</option>
+        <option value="production">Full-pool snapshots only</option>
+        <option value="lifecycle">Lifecycle validation archive</option>
+        <option value="all">All archives, including historical benchmarks</option>
+      </select></label>
+      <span class="daily-admin-meta"><span id="d-status" class="daily-status">—</span> <span id="d-basket"></span> <span id="d-generated"></span></span>
+    </div>
+    <p class="daily-note" id="d-note"></p>
+    <div id="d-run" hidden><label>Optional ticker <input id="d-single" placeholder="Blank = full pool" maxlength="15"></label> <button id="d-fetch" class="btn ghost">Collect selected date</button> <span role="status" id="d-progress"></span><div id="d-preview"></div></div>
+
+  <section class="daily-section" id="pool">
+    <h2>All stocks</h2>
+    <p class="muted">The 218 stocks in the basket and their latest detected details.</p>
     <div class="daily-controls">
       <label>Ticker<input id="pool-q" type="search" placeholder="All tickers"></label>
       <label>Schedule<select id="pool-filter"><option value="">Entire pool</option><option value="future">Upcoming</option><option value="none">No known future date</option></select></label>
     </div>
     <p id="pool-count"></p><div id="pool-list"></div>
   </section>
-  <section class="daily-section">
-    <h2 id="archive">Historical data coverage</h2>
-    <p class="muted">Archived observations come from targeted runs and historical replays. Date ranges are not continuous full-pool coverage. Benchmark and lifecycle records are labelled and require review.</p>
+  <section class="daily-section" id="archive">
+    <h2>Coverage history</h2>
+    <p class="muted">Additional archived data included in this view.</p>
     <div id="archive-summary"></div>
     <div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Scope</th><th>Tickers</th><th>Events</th><th>Versions</th><th>Checks</th><th>Available cutoffs</th></tr></thead><tbody id="archive-coverage"></tbody></table></div>
     <details><summary>Historical check windows through query date</summary><div class="table-wrap"><table><thead><tr><th>Dataset</th><th>Ticker</th><th>Window start</th><th>Cutoff</th><th>Coverage</th></tr></thead><tbody id="archive-checks"></tbody></table></div></details>
@@ -199,21 +240,23 @@ details.raw pre{white-space:pre-wrap;font-size:11px;background:var(--wash);paddi
     <div id="archive-records"></div>
   </section>
   <section class="daily-section">
-    <h2>Coverage &amp; failures</h2>
-    <p class="muted">Coverage is configured-source coverage, not a claim of exhaustive market discovery. Only COMPLETE means every pool ticker was attempted and every worker completed.</p>
+    <h2>Processing coverage</h2>
+    <p class="muted">How many stocks were processed in this session.</p>
     <div class="coverage-grid" id="d-coverage"></div>
     <details class="raw" style="margin-top:16px"><summary>All ticker statuses for this session</summary><div id="d-tickers" class="muted" style="padding:10px 0"></div></details>
   </section>
 
   <section class="daily-section">
     <h2>Method</h2>
-    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Primary rows are observations from that session; Lookforward combines available observations through the query date. Later versions replace earlier ones by event key. Changes announced under a different key require review. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
+    <p class="muted">Each ticker is run independently with only <code>(ticker, US session date)</code> as input through the current blind CA loop: official SEC/issuer capture, routing, research, extraction and evidence gates; exchange/OCC notice recovery and web-search fallback are available for gaps. No announcement date, family, GT value or answer URL is passed. Detected events are observations from that session; Upcoming dates combines available observations through the query date. Later versions replace earlier ones by event key. Changes announced under a different key require review. A partial/sample run is labelled as such and must not be read as full-pool coverage.</p>
   </section>
+    </div>
+  </details>
 
-  <div class="footer-note">US Daily Watch · frozen basket <span id="d-basket-foot">—</span> · data is rebuilt by the daily batch runner and published with the static webapp on GitHub Pages.</div>
+  <div class="footer-note">US Daily Watch · <span id="d-basket-foot">—</span></div>
 </main>
 <script src="daily_data.js"></script>
 <script src="daily_calendar.js?v=agent1223"></script>
-<script src="daily.js?v=unified-table1"></script>
+<script src="daily.js?v=simplicity1"></script>
 </body>
 </html>
