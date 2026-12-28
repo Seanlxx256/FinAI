@@ -1,5 +1,7 @@
 # US Daily Watch — frozen 218-ticker pool (2026-12-25)
 
+> **Default model (2026-12-28):** `.env.ca-evidence` now sets `gpt-4.1-mini` per user request; the previous `gpt-6.1-sol` profile is backed up at `.env.ca-evidence.sol.bak` (both gitignored). Historical 209/229 benchmark numbers were measured with sol; the full mini run measured 195/229. See `reports/ca-required-fields-audit-20261228.md` for the required-field audit.
+
 ## Goal and scope
 
 Once per US session, monitor the frozen **218 US tickers** with completed US
