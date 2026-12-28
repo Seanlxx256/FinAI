@@ -62,7 +62,7 @@ the current blind CA loop, and publish a Daily Watch view in the static webapp
 ## Commands
 
 ```bash
-cd /Users/slxx256/Projects/FinAI
+cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
 
 # dry-run
 python3 tools/run_ca_daily_batch.py --dry-run
@@ -88,7 +88,7 @@ python3 tools/build_daily_webapp.py
   is loaded or scheduled.
 - **Manual daily run (current operating mode):**
   ```bash
-  cd /Users/slxx256/Projects/FinAI
+  cd /Users/slxx256/Desktop/QIS/runs/model-local/combined-ca
   bash tools/run_ca_daily_batch.sh --workers 4 --publish
   ```
   This uses the last completed US session (computed in `America/New_York`),
@@ -107,11 +107,15 @@ python3 tools/build_daily_webapp.py
   `config/ca-daily-us-218-v1/com.finai.ca-daily.plist.template` and loads the
   daily 09:30 job; logs go under `runs/ca-daily/us-daily-watch-v1/logs/`.
   No cron or GitHub Actions schedule is active.
-- The repo was relocated from `~/Desktop/QIS/runs/model-local/combined-ca` to
-  `~/Projects/FinAI`; before being disabled, a LaunchAgent kickstart succeeded
+- The repo was briefly relocated to `~/Projects/FinAI` on 2026-12-25 to avoid
+  launchd TCC. After scheduling was disabled, it was moved back to
+  `~/Desktop/QIS/runs/model-local/combined-ca` on 2026-12-28 and is again inside
+  the DSH workspace. Before being disabled, a LaunchAgent kickstart succeeded
   end-to-end (`last exit code = 0`; snapshot/webapp rebuilt; pushed commit;
   Pages deploy success) with no Full Disk Access needed. The old Desktop
-  worktree and its older 16G run cache were deleted after verification.
+  worktree and its older 16G run cache were deleted before this return.
+  Re-enabling launchd from Desktop would require Full Disk Access again (or
+  moving the repo outside Desktop); manual runs do not.
 - **Known MVP gaps:** no cross-day event ledger is merged yet (snapshots compare
   event keys/fields; follow-up updates need the shared ledger later).
 

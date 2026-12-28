@@ -25,4 +25,4 @@ the frozen 218-ticker pool (`data/watchlists/us-daily-watch-v1`).
   2026-12-25 (see the main Daily Watch doc). The 2026-12-24 snapshot remains the
   earlier off-default run.
 
-Canonical operational repo: `~/Projects/FinAI` (relocated out of Desktop on 2026-12-25 for launchd TCC access).
+Canonical operational repo: `/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca` (moved back from `~/Projects/FinAI` on 2026-12-28; LaunchAgent disabled, manual runs only).
