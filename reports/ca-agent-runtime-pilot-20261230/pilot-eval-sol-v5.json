@@ -1,0 +1,631 @@
+{
+  "runs": [
+    {
+      "run": "runs/ca-agent-runtime/pilot-sol-v5/ibcp",
+      "report": "runs/ca-agent-runtime/pilot-sol-v5/ibcp/report.json",
+      "input": {
+        "ticker": "IBCP",
+        "announcement_date": "2026-03-18"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v1",
+        "run_id": "agent-094_IBCP_2026-03-18-20261230-133405",
+        "created_at": "2026-12-30T05:34:05+00:00",
+        "runtime_version": "ca-agent-runtime-v1",
+        "prompt_version": "ca-agent-prompt-v5",
+        "guardrail_version": "ca-agent-guardrails-v2",
+        "model_id": "gpt-6.1-sol",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "IBCP",
+          "announcement_date": "2026-03-18"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 18,
+          "max_model_calls": 18,
+          "max_tool_calls": 16,
+          "max_total_input_tokens": 200000,
+          "max_total_output_tokens": 32000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "1",
+          "get_action_contract": "1",
+          "list_documents": "replay-v1",
+          "search_documents": "replay-v1",
+          "read_document": "replay-v1"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:094_IBCP_2026-03-18",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/094_IBCP_2026-03-18",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 5,
+          "skipped": []
+        },
+        "config_hash": "8f90f193b0cdbb6399f8def07c5c55db5a90e931e5a1ae7d3d128afa710ad203"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-05",
+          "ticker": "IBCP",
+          "announcement_date": "2026-03-18",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_in_quote",
+              "field": "receiving_security"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract",
+            "search_documents"
+          ],
+          "steps": 17,
+          "model_calls": 17,
+          "tool_calls": 16,
+          "usage": {
+            "input_tokens": 197641,
+            "output_tokens": 2979,
+            "elapsed_s": 105.949
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 8,
+            "value_total": 8,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 7,
+            "value_total": 8,
+            "value_accuracy": 0.875,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "event_dates": {
+                "gt_status": "PRESENT",
+                "gt_value": {
+                  "announcement_date": "2026-03-18"
+                },
+                "predicted_status": "PRESENT",
+                "predicted_value": {
+                  "announcement_date": "2026-03-17",
+                  "completion_date": "2025-12-31"
+                },
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 8,
+            "value_accuracy": 0.5,
+            "status_hits": 6,
+            "status_total": 9,
+            "status_accuracy": 0.6666666666666666,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "HCB Financial Corp.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Independent Bank Corporation",
+                "value_ok": false,
+                "status_ok": true
+              },
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Independent Bank Corporation",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "receiving_security": {
+                "gt_status": "PRESENT",
+                "gt_value": "Independent Bank Corporation",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "receiving_currency": {
+                "gt_status": "PRESENT",
+                "gt_value": "USD",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/pilot-sol-v5/wba",
+      "report": "runs/ca-agent-runtime/pilot-sol-v5/wba/report.json",
+      "input": {
+        "ticker": "WBA",
+        "announcement_date": "2025-03-06"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v1",
+        "run_id": "agent-101_WBA_2025-03-06-20261230-133551",
+        "created_at": "2026-12-30T05:35:51+00:00",
+        "runtime_version": "ca-agent-runtime-v1",
+        "prompt_version": "ca-agent-prompt-v5",
+        "guardrail_version": "ca-agent-guardrails-v2",
+        "model_id": "gpt-6.1-sol",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "WBA",
+          "announcement_date": "2025-03-06"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 18,
+          "max_model_calls": 18,
+          "max_tool_calls": 16,
+          "max_total_input_tokens": 200000,
+          "max_total_output_tokens": 32000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "1",
+          "get_action_contract": "1",
+          "list_documents": "replay-v1",
+          "search_documents": "replay-v1",
+          "read_document": "replay-v1"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:101_WBA_2025-03-06",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/101_WBA_2025-03-06",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 4,
+          "skipped": []
+        },
+        "config_hash": "4482eabb9df658b408ba8cae2d0aa2b4c0d7b1ea0fa9163782537727f1d26d34"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-12",
+          "ticker": "WBA",
+          "announcement_date": "2025-03-06",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_in_quote",
+              "field": "receiving_security"
+            },
+            {
+              "code": "receiving_fields_on_cash_only_deal",
+              "field": "receiving_security,receiving_currency"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 14,
+          "model_calls": 14,
+          "tool_calls": 13,
+          "usage": {
+            "input_tokens": 154678,
+            "output_tokens": 2798,
+            "elapsed_s": 95.405
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 7,
+            "status_total": 9,
+            "status_accuracy": 0.7777777777777778,
+            "fabricated_fields": 2,
+            "mismatched_fields": {
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Sycamore Partners affiliate",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Blazing Star Parent, LLC",
+                "value_ok": false,
+                "status_ok": true
+              },
+              "receiving_security": {
+                "gt_status": "NOT_APPLICABLE",
+                "gt_value": null,
+                "predicted_status": "PRESENT",
+                "predicted_value": "One non-transferable Divested Asset Proceed Right (DAP Right) per WBA share",
+                "value_ok": null,
+                "status_ok": false
+              },
+              "receiving_currency": {
+                "gt_status": "NOT_APPLICABLE",
+                "gt_value": null,
+                "predicted_status": "DERIVED",
+                "predicted_value": "USD",
+                "value_ok": null,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Sycamore Partners affiliate",
+                "predicted_status": "PRESENT",
+                "predicted_value": "an entity affiliated with Sycamore Partners",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Sycamore Partners affiliate",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Blazing Star Parent, LLC",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/pilot-sol-v5/payx",
+      "report": "runs/ca-agent-runtime/pilot-sol-v5/payx/report.json",
+      "input": {
+        "ticker": "PAYX",
+        "announcement_date": "2025-01-07"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v1",
+        "run_id": "agent-102_PAYX_2025-01-07-20261230-133032",
+        "created_at": "2026-12-30T05:30:32+00:00",
+        "runtime_version": "ca-agent-runtime-v1",
+        "prompt_version": "ca-agent-prompt-v5",
+        "guardrail_version": "ca-agent-guardrails-v2",
+        "model_id": "gpt-6.1-sol",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "PAYX",
+          "announcement_date": "2025-01-07"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 18,
+          "max_model_calls": 18,
+          "max_tool_calls": 16,
+          "max_total_input_tokens": 200000,
+          "max_total_output_tokens": 32000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "1",
+          "get_action_contract": "1",
+          "list_documents": "replay-v1",
+          "search_documents": "replay-v1",
+          "read_document": "replay-v1"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:102_PAYX_2025-01-07",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/102_PAYX_2025-01-07",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 8,
+          "skipped": []
+        },
+        "config_hash": "718065431c70323665c8f3367d100bff62f158ab9e73850629549072ba5ce9ce"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-13",
+          "ticker": "PAYX",
+          "announcement_date": "2025-01-07",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 14,
+          "model_calls": 14,
+          "tool_calls": 13,
+          "usage": {
+            "input_tokens": 163225,
+            "output_tokens": 2402,
+            "elapsed_s": 85.808
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Paycor HCM, Inc.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Paycor Creates",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Paycor HCM, Inc.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Paycor Creates",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/pilot-sol-v5/afbi",
+      "report": "runs/ca-agent-runtime/pilot-sol-v5/afbi/report.json",
+      "input": {
+        "ticker": "AFBI",
+        "announcement_date": "2026-03-31"
+      },
+      "status": "ESCALATED",
+      "stop_reason": "input_token_budget",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v1",
+        "run_id": "agent-108_AFBI_2026-03-31-20261230-133158",
+        "created_at": "2026-12-30T05:31:58+00:00",
+        "runtime_version": "ca-agent-runtime-v1",
+        "prompt_version": "ca-agent-prompt-v5",
+        "guardrail_version": "ca-agent-guardrails-v2",
+        "model_id": "gpt-6.1-sol",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "AFBI",
+          "announcement_date": "2026-03-31"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 18,
+          "max_model_calls": 18,
+          "max_tool_calls": 16,
+          "max_total_input_tokens": 200000,
+          "max_total_output_tokens": 32000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "1",
+          "get_action_contract": "1",
+          "list_documents": "replay-v1",
+          "search_documents": "replay-v1",
+          "read_document": "replay-v1"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:108_AFBI_2026-03-31",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/108_AFBI_2026-03-31",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 8,
+          "skipped": []
+        },
+        "config_hash": "8e7b586e57296e4fbf47d97e335e59de12427199a179216395c9d21743cde008"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-19",
+          "ticker": "AFBI",
+          "announcement_date": "2026-03-31",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "agent_status": "ESCALATED",
+          "stop_reason": "input_token_budget",
+          "guardrail_ok": null,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract",
+            "search_documents"
+          ],
+          "steps": 17,
+          "model_calls": 17,
+          "tool_calls": 16,
+          "usage": {
+            "input_tokens": 201360,
+            "output_tokens": 2035,
+            "elapsed_s": 89.784
+          },
+          "evaluated_events_source": "proposed_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": false,
+            "value_hits": 0,
+            "value_total": 5,
+            "value_accuracy": 0.0,
+            "status_hits": 4,
+            "status_total": 9,
+            "status_accuracy": 0.4444444444444444,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Affinity Bancshares, Inc.",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Fidelity BancShares (N.C.), Inc.",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "cash_term": {
+                "gt_status": "PRESENT",
+                "gt_value": "23.00",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "cash_ccy": {
+                "gt_status": "PRESENT",
+                "gt_value": "USD",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "event_dates": {
+                "gt_status": "PRESENT",
+                "gt_value": {
+                  "announcement_date": "2026-03-30"
+                },
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    }
+  ]
+}

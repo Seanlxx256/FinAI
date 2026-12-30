@@ -1,0 +1,2314 @@
+{
+  "runs": [
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/ibcp",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/ibcp/report.json",
+      "input": {
+        "ticker": "IBCP",
+        "announcement_date": "2026-03-18"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-094_IBCP_2026-03-18-20261230-160615",
+        "created_at": "2026-12-30T08:06:15+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "IBCP",
+          "announcement_date": "2026-03-18"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:094_IBCP_2026-03-18",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/094_IBCP_2026-03-18",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 5,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "4f9745481919a32c3f16a994f7e3f27e54798f44457bf9c7053c4bf8798c694a"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-05",
+          "ticker": "IBCP",
+          "announcement_date": "2026-03-18",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "MERGER_AND_ACQUISITION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 6,
+          "model_calls": 6,
+          "tool_calls": 4,
+          "usage": {
+            "input_tokens": 44933,
+            "output_tokens": 2592,
+            "elapsed_s": 50.458
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 7,
+            "value_total": 8,
+            "value_accuracy": 0.875,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "receiving_security": {
+                "gt_status": "PRESENT",
+                "gt_value": "Independent Bank Corporation",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Independent common stock",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 7,
+            "value_total": 8,
+            "value_accuracy": 0.875,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "event_dates": {
+                "gt_status": "PRESENT",
+                "gt_value": {
+                  "announcement_date": "2026-03-18"
+                },
+                "predicted_status": "PRESENT",
+                "predicted_value": {
+                  "announcement_date": "2026-03-17",
+                  "completion_date": "2025-12-31"
+                },
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 8,
+            "value_accuracy": 0.5,
+            "status_hits": 6,
+            "status_total": 9,
+            "status_accuracy": 0.6666666666666666,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "HCB Financial Corp.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Independent Bank Corporation",
+                "value_ok": false,
+                "status_ok": true
+              },
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Independent Bank Corporation",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "receiving_security": {
+                "gt_status": "PRESENT",
+                "gt_value": "Independent Bank Corporation",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "receiving_currency": {
+                "gt_status": "PRESENT",
+                "gt_value": "USD",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/wba",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/wba/report.json",
+      "input": {
+        "ticker": "WBA",
+        "announcement_date": "2025-03-06"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-101_WBA_2025-03-06-20261230-160706",
+        "created_at": "2026-12-30T08:07:06+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "WBA",
+          "announcement_date": "2025-03-06"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:101_WBA_2025-03-06",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/101_WBA_2025-03-06",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 4,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "8e4843d69c8a1293893e19051b062612ef360e4c8d496bf15f5eed6833e470c1"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-12",
+          "ticker": "WBA",
+          "announcement_date": "2025-03-06",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "MERGER_AND_ACQUISITION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 4,
+          "model_calls": 4,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 21391,
+            "output_tokens": 1353,
+            "elapsed_s": 28.363
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Sycamore Partners affiliate",
+                "predicted_status": "PRESENT",
+                "predicted_value": "an entity affiliated with Sycamore Partners",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "acquirer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Sycamore Partners affiliate",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Blazing Star Parent, LLC",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/payx",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/payx/report.json",
+      "input": {
+        "ticker": "PAYX",
+        "announcement_date": "2025-01-07"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-102_PAYX_2025-01-07-20261230-160734",
+        "created_at": "2026-12-30T08:07:35+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "PAYX",
+          "announcement_date": "2025-01-07"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:102_PAYX_2025-01-07",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/102_PAYX_2025-01-07",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 8,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "fe424defee6fca5c9b9fdd5d9fe49aab2794c4ff3a53feb1f20c0b04fc8710fe"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-13",
+          "ticker": "PAYX",
+          "announcement_date": "2025-01-07",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "MERGER_AND_ACQUISITION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "cash_term"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "cash_ccy"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "stock_term"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "receiving_security"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "receiving_currency"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 6,
+          "model_calls": 6,
+          "tool_calls": 4,
+          "usage": {
+            "input_tokens": 47297,
+            "output_tokens": 1992,
+            "elapsed_s": 46.47
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 5,
+            "value_accuracy": 0.6,
+            "status_hits": 7,
+            "status_total": 9,
+            "status_accuracy": 0.7777777777777778,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "cash_term": {
+                "gt_status": "PRESENT",
+                "gt_value": "22.50",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "cash_ccy": {
+                "gt_status": "PRESENT",
+                "gt_value": "USD",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Paycor HCM, Inc.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Paycor Creates",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 5,
+            "value_accuracy": 0.8,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "target_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": "Paycor HCM, Inc.",
+                "predicted_status": "PRESENT",
+                "predicted_value": "Paycor Creates",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/afbi",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/afbi/report.json",
+      "input": {
+        "ticker": "AFBI",
+        "announcement_date": "2026-03-31"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-108_AFBI_2026-03-31-20261230-160821",
+        "created_at": "2026-12-30T08:08:21+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "AFBI",
+          "announcement_date": "2026-03-31"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:108_AFBI_2026-03-31",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/108_AFBI_2026-03-31",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 8,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "69e7ccbeff7b2ec51e010a23bd7ec85b4e3cccf4a1d9d7d457882d9a107f8213"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-merger-19",
+          "ticker": "AFBI",
+          "announcement_date": "2026-03-31",
+          "action_type": "MERGER_AND_ACQUISITION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "MERGER_AND_ACQUISITION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "announcement_date_mismatch",
+              "field": "event_dates"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 6,
+          "model_calls": 6,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 46492,
+            "output_tokens": 3266,
+            "elapsed_s": 57.067
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 5,
+            "value_total": 5,
+            "value_accuracy": 1.0,
+            "status_hits": 9,
+            "status_total": 9,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/aapl",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/aapl/report.json",
+      "input": {
+        "ticker": "AAPL",
+        "announcement_date": "2026-11-02"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-130_AAPL_2026-11-02-20261230-160919",
+        "created_at": "2026-12-30T08:09:19+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "AAPL",
+          "announcement_date": "2026-11-02"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:130_AAPL_2026-11-02",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/130_AAPL_2026-11-02",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "31c323f9f695fafb08da903e93603802b093a6e06c87ec445a806d3afc973710"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-legacy-aapl-div-2026-11-12",
+          "ticker": "AAPL",
+          "announcement_date": "2026-11-02",
+          "action_type": "REGULAR_CASH_DIVIDEND",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "REGULAR_CASH_DIVIDEND"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 5,
+          "model_calls": 5,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 27653,
+            "output_tokens": 1700,
+            "elapsed_s": 35.368
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/ftlf",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/ftlf/report.json",
+      "input": {
+        "ticker": "FTLF",
+        "announcement_date": "2025-02-05"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-000_FTLF_2025-02-05-20261230-160954",
+        "created_at": "2026-12-30T08:09:54+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "FTLF",
+          "announcement_date": "2025-02-05"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:000_FTLF_2025-02-05",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/000_FTLF_2025-02-05",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 3,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "9b4dd1c2344af0bd3467a3ed9913e8e3e28f41e11971c78193041e1e99a47277"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-stock_split_reverse-01",
+          "ticker": "FTLF",
+          "announcement_date": "2025-02-05",
+          "action_type": "STOCK_SPLIT_REVERSE",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "STOCK_SPLIT_REVERSE"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_numeric",
+              "field": "split_ratio"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 5,
+          "model_calls": 5,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 24486,
+            "output_tokens": 1715,
+            "elapsed_s": 42.64
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/syrs",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/syrs/report.json",
+      "input": {
+        "ticker": "SYRS",
+        "announcement_date": "2025-02-28"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-213_SYRS_2025-02-28-20261230-161037",
+        "created_at": "2026-12-30T08:10:37+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "SYRS",
+          "announcement_date": "2025-02-28"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:213_SYRS_2025-02-28",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/213_SYRS_2025-02-28",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "5ef5d5db5641ff99604b00193df878d29fbde38571e611ae4d1d2f1e34d1c5ca"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-delisting-04",
+          "ticker": "SYRS",
+          "announcement_date": "2025-02-28",
+          "action_type": "DELISTING",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "DELISTING"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 5,
+          "model_calls": 5,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 24900,
+            "output_tokens": 1449,
+            "elapsed_s": 33.158
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 1,
+            "status_total": 1,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 1,
+            "status_total": 1,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 1,
+            "status_total": 1,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/dit",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/dit/report.json",
+      "input": {
+        "ticker": "DIT",
+        "announcement_date": "2026-02-10"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-070_DIT_2026-02-10-20261230-161110",
+        "created_at": "2026-12-30T08:11:11+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "DIT",
+          "announcement_date": "2026-02-10"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:070_DIT_2026-02-10",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/070_DIT_2026-02-10",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "5be8e3d913f892bba409390a9cb9bd652765d256d4dd9d86d82083dc9c049a65"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-stock-dividend-01",
+          "ticker": "DIT",
+          "announcement_date": "2026-02-10",
+          "action_type": "STOCK_OR_BONUS_DIVIDEND",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "STOCK_OR_BONUS_DIVIDEND"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_in_quote",
+              "field": "split_direction"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 4,
+          "model_calls": 4,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 17575,
+            "output_tokens": 960,
+            "elapsed_s": 24.458
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 4,
+            "value_accuracy": 0.75,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "ex_date": {
+                "gt_status": "PRESENT",
+                "gt_value": "2026-03-20",
+                "predicted_status": "PRESENT",
+                "predicted_value": "2026-03-23",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 4,
+            "value_accuracy": 0.75,
+            "status_hits": 3,
+            "status_total": 4,
+            "status_accuracy": 0.75,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "split_ratio": {
+                "gt_status": "PRESENT",
+                "gt_value": "50%",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/boc",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/boc/report.json",
+      "input": {
+        "ticker": "BOC",
+        "announcement_date": "2026-09-11"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-022_BOC_2026-09-11-20261230-161135",
+        "created_at": "2026-12-30T08:11:35+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "BOC",
+          "announcement_date": "2026-09-11"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:022_BOC_2026-09-11",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/022_BOC_2026-09-11",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "8cd2ff4f0f3fd455c9d0896c3539ccbc7362b17deb5a69c00f95bb2ba520a5d4"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-buyback_or_tender-03",
+          "ticker": "BOC",
+          "announcement_date": "2026-09-11",
+          "action_type": "BUYBACK_OR_TENDER",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "BUYBACK_OR_TENDER"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "buyback_price"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "buyback_ratio"
+            },
+            {
+              "code": "value_not_in_quote",
+              "field": "authorization_amount"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 5,
+          "model_calls": 5,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 25517,
+            "output_tokens": 1848,
+            "elapsed_s": 36.597
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 0,
+            "value_total": 1,
+            "value_accuracy": 0.0,
+            "status_hits": 3,
+            "status_total": 3,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "event_date": {
+                "gt_status": "PRESENT",
+                "gt_value": "2026-09-11",
+                "predicted_status": "PRESENT",
+                "predicted_value": "2026-11-01",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 3,
+            "status_total": 3,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 3,
+            "status_total": 3,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/nby",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/nby/report.json",
+      "input": {
+        "ticker": "NBY",
+        "announcement_date": "2025-08-26"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-053_NBY_2025-08-26-20261230-161212",
+        "created_at": "2026-12-30T08:12:12+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "NBY",
+          "announcement_date": "2025-08-26"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:053_NBY_2025-08-26",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/053_NBY_2025-08-26",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "1ae5fef0eaeb3da8eae9229af4b1977fdaf6e9141bbdd4475e7daf43d11b7c6c"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-special-cash-04",
+          "ticker": "NBY",
+          "announcement_date": "2025-08-26",
+          "action_type": "SPECIAL_CASH_DIVIDEND",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "SPECIAL_CASH_DIVIDEND"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 5,
+          "model_calls": 5,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 23678,
+            "output_tokens": 1545,
+            "elapsed_s": 40.874
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "A",
+            "event_found": true,
+            "value_hits": 4,
+            "value_total": 4,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/aht",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/aht/report.json",
+      "input": {
+        "ticker": "AHT",
+        "announcement_date": "2026-01-27"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-122_AHT_2026-01-27-20261230-161253",
+        "created_at": "2026-12-30T08:12:53+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "AHT",
+          "announcement_date": "2026-01-27"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:122_AHT_2026-01-27",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/122_AHT_2026-01-27",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "1d4a757724598a3380783707b4cebfa9ba6ca0721eb91d4527183db2451be474"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-roc-03",
+          "ticker": "AHT",
+          "announcement_date": "2026-01-27",
+          "action_type": "RETURN_OF_CAPITAL",
+          "action_type_reported": false,
+          "predicted_action_types": [],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "no_events_reported",
+              "field": ""
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 6,
+          "model_calls": 6,
+          "tool_calls": 4,
+          "usage": {
+            "input_tokens": 37320,
+            "output_tokens": 1227,
+            "elapsed_s": 31.918
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": false,
+            "value_hits": 0,
+            "value_total": 3,
+            "value_accuracy": 0.0,
+            "status_hits": 2,
+            "status_total": 5,
+            "status_accuracy": 0.4,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "currency": {
+                "gt_status": "PRESENT",
+                "gt_value": "USD",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "official_capital_return_classification": {
+                "gt_status": "PRESENT",
+                "gt_value": "return_of_capital_tax_character",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "issuer_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": {
+                  "ticker": "AHT",
+                  "name": "Ashford Hospitality Trust, Inc.",
+                  "cik": "0001232582"
+                },
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 5,
+            "status_total": 5,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 5,
+            "status_total": 5,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/vate",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/vate/report.json",
+      "input": {
+        "ticker": "VATE",
+        "announcement_date": "2024-02-26"
+      },
+      "status": "ESCALATED",
+      "stop_reason": "model_call_budget",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-110_VATE_2024-02-26-20261230-161325",
+        "created_at": "2026-12-30T08:13:25+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "VATE",
+          "announcement_date": "2024-02-26"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:110_VATE_2024-02-26",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/110_VATE_2024-02-26",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 3,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "1ca0644f7e33e56e4d3b533cb47a2d73f269b3d2037ccfa6f65d9eff8b72366a"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-rights-01",
+          "ticker": "VATE",
+          "announcement_date": "2024-02-26",
+          "action_type": "RIGHTS_ISSUE",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "RIGHTS_ISSUE"
+          ],
+          "agent_status": "ESCALATED",
+          "stop_reason": "model_call_budget",
+          "guardrail_ok": false,
+          "guardrail_errors": [
+            {
+              "code": "quote_not_grounded",
+              "field": "subscription_ratio",
+              "message": "'subscription_ratio' quote was not found verbatim in the cited document. The quote was not found verbatim in any document read so far; read the actual source document and copy a contiguous excerpt."
+            },
+            {
+              "code": "quote_not_grounded",
+              "field": "currency",
+              "message": "'currency' quote was not found verbatim in the cited document. The quote was not found verbatim in any document read so far; read the actual source document and copy a contiguous excerpt. If the document gives a bare '$' amount without an explicit code, USD may be DERIVED from a verbatim quote containing that amount; explain the symbol in basis."
+            }
+          ],
+          "guardrail_warnings": [],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 8,
+          "model_calls": 8,
+          "tool_calls": 4,
+          "usage": {
+            "input_tokens": 53499,
+            "output_tokens": 3329,
+            "elapsed_s": 65.113
+          },
+          "evaluated_events_source": "proposed_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 2,
+            "value_total": 3,
+            "value_accuracy": 0.6666666666666666,
+            "status_hits": 3,
+            "status_total": 5,
+            "status_accuracy": 0.6,
+            "fabricated_fields": 1,
+            "mismatched_fields": {
+              "subscription_ratio": {
+                "gt_status": "PRESENT",
+                "gt_value": "1 right per 1 common share",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "ex_date": {
+                "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "gt_value": null,
+                "predicted_status": "PRESENT",
+                "predicted_value": "2024-03-06",
+                "value_ok": null,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 5,
+            "status_total": 5,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 5,
+            "status_total": 5,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/mgn",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/mgn/report.json",
+      "input": {
+        "ticker": "MGN",
+        "announcement_date": "2026-12-14"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-219_MGN_2026-12-14-20261230-161430",
+        "created_at": "2026-12-30T08:14:31+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "MGN",
+          "announcement_date": "2026-12-14"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:219_MGN_2026-12-14",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/219_MGN_2026-12-14",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 1,
+          "extra_cache_dirs": [
+            "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-agent-runtime/replay-supplemental-cache"
+          ],
+          "supplemental_documents": [
+            "https://www.sec.gov/files/litigation/suspensions/2026/34-107167.pdf"
+          ],
+          "skipped": []
+        },
+        "config_hash": "69942d663f15509d9b3b395153ecccb736e0fd3696364d870eed817569ac257b"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-suspension-01",
+          "ticker": "MGN",
+          "announcement_date": "2026-12-14",
+          "action_type": "TRADING_SUSPENSION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "TRADING_SUSPENSION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "trading_resumption_at"
+            },
+            {
+              "code": "value_not_in_quote",
+              "field": "affected_market"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 4,
+          "model_calls": 4,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 15446,
+            "output_tokens": 977,
+            "elapsed_s": 26.966
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 3,
+            "status_total": 4,
+            "status_accuracy": 0.75,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "trading_resumption_at": {
+                "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "gt_value": null,
+                "predicted_status": "UNRESOLVED",
+                "predicted_value": null,
+                "value_ok": null,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/tjgc",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/tjgc/report.json",
+      "input": {
+        "ticker": "TJGC",
+        "announcement_date": "2026-10-14"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-220_TJGC_2026-10-14-20261230-161458",
+        "created_at": "2026-12-30T08:14:58+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "TJGC",
+          "announcement_date": "2026-10-14"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:220_TJGC_2026-10-14",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/220_TJGC_2026-10-14",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 1,
+          "extra_cache_dirs": [
+            "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-agent-runtime/replay-supplemental-cache"
+          ],
+          "supplemental_documents": [
+            "https://www.sec.gov/files/litigation/suspensions/2026/34-106668.pdf"
+          ],
+          "skipped": []
+        },
+        "config_hash": "349d94e09de97f9409de459f3bfc8d97c99967b21e3ef01127616d39f7d5c15f"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-suspension-02",
+          "ticker": "TJGC",
+          "announcement_date": "2026-10-14",
+          "action_type": "TRADING_SUSPENSION",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "TRADING_SUSPENSION"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_in_quote",
+              "field": "reason"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 7,
+          "model_calls": 7,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 33627,
+            "output_tokens": 3053,
+            "elapsed_s": 65.217
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": true,
+            "value_hits": 2,
+            "value_total": 3,
+            "value_accuracy": 0.6666666666666666,
+            "status_hits": 3,
+            "status_total": 4,
+            "status_accuracy": 0.75,
+            "fabricated_fields": 1,
+            "mismatched_fields": {
+              "trading_resumption_at": {
+                "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "gt_value": null,
+                "predicted_status": "PRESENT",
+                "predicted_value": "2026-10-28",
+                "value_ok": null,
+                "status_ok": false
+              },
+              "affected_market": {
+                "gt_status": "PRESENT",
+                "gt_value": "US securities markets",
+                "predicted_status": "PRESENT",
+                "predicted_value": "the securities of TJGC Group Limited",
+                "value_ok": false,
+                "status_ok": true
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 3,
+            "status_total": 4,
+            "status_accuracy": 0.75,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "trading_resumption_at": {
+                "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "gt_value": null,
+                "predicted_status": "UNRESOLVED",
+                "predicted_value": null,
+                "value_ok": null,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 3,
+            "value_total": 3,
+            "value_accuracy": 1.0,
+            "status_hits": 4,
+            "status_total": 4,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/flex",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/flex/report.json",
+      "input": {
+        "ticker": "FLEX",
+        "announcement_date": "2026-05-05"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-040_FLEX_2026-05-05-20261230-161603",
+        "created_at": "2026-12-30T08:16:03+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "FLEX",
+          "announcement_date": "2026-05-05"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:040_FLEX_2026-05-05",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/040_FLEX_2026-05-05",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 3,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "6454c963705b62029462d22e4ceef475c47faf79e652e659673408dac409abd3"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-demerger_or_spin_off-02",
+          "ticker": "FLEX",
+          "announcement_date": "2026-05-05",
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "action_type_reported": true,
+          "predicted_action_types": [
+            "DEMERGER_OR_SPIN_OFF"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "stock_rate"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "child_ticker"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "child_ccy"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "child_issuance"
+            },
+            {
+              "code": "not_disclosed_without_excerpt",
+              "field": "ex_date"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 4,
+          "model_calls": 4,
+          "tool_calls": 3,
+          "usage": {
+            "input_tokens": 19880,
+            "output_tokens": 1180,
+            "elapsed_s": 28.559
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 6,
+            "status_total": 6,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 5,
+            "status_total": 6,
+            "status_accuracy": 0.8333333333333334,
+            "fabricated_fields": 1,
+            "mismatched_fields": {
+              "child_issuance": {
+                "gt_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "gt_value": null,
+                "predicted_status": "PRESENT",
+                "predicted_value": "spin off its Power and Cloud portfolio from Flex",
+                "value_ok": null,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 1,
+            "value_total": 1,
+            "value_accuracy": 1.0,
+            "status_hits": 6,
+            "status_total": 6,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    },
+    {
+      "run": "runs/ca-agent-runtime/equal-budget-v4-full-mini/sitc",
+      "report": "runs/ca-agent-runtime/equal-budget-v4-full-mini/sitc/report.json",
+      "input": {
+        "ticker": "SITC",
+        "announcement_date": "2024-07-30"
+      },
+      "status": "REVIEW_REQUIRED",
+      "stop_reason": "guardrail_passed",
+      "envelope": {
+        "schema_version": "ca-agent-runtime-v4",
+        "run_id": "agent-041_SITC_2024-07-30-20261230-161632",
+        "created_at": "2026-12-30T08:16:32+00:00",
+        "runtime_version": "ca-agent-runtime-v4",
+        "prompt_version": "ca-agent-prompt-v15",
+        "guardrail_version": "ca-agent-guardrails-v12",
+        "model_id": "gpt-4.1-mini",
+        "code_commit": "38475a420dff6e3d00efe856130601cdd29a3452",
+        "input": {
+          "ticker": "SITC",
+          "announcement_date": "2024-07-30"
+        },
+        "region": "US",
+        "budgets": {
+          "max_steps": 8,
+          "max_model_calls": 8,
+          "max_tool_calls": 4,
+          "max_total_input_tokens": 500000,
+          "max_total_output_tokens": 32000,
+          "max_total_tokens": 60000,
+          "max_seconds": 300.0
+        },
+        "tool_versions": {
+          "list_action_types": "8",
+          "get_action_contract": "8",
+          "list_documents": "replay-v2",
+          "search_documents": "replay-v2",
+          "read_document": "replay-v2"
+        },
+        "source_policy": {
+          "mode": "replay_corpus",
+          "note": "Offline replay of documents captured by an existing baseline run; not live source discovery.",
+          "corpus": "replay:041_SITC_2024-07-30",
+          "case_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/o/041_SITC_2024-07-30",
+          "cache_dir": "/Users/slxx256/Desktop/QIS/runs/model-local/combined-ca/runs/ca-live-baseline-mini-4w-20261225/cache",
+          "documents": 2,
+          "extra_cache_dirs": [],
+          "supplemental_documents": [],
+          "skipped": []
+        },
+        "config_hash": "18004a49fc43d0e53a3cebe508296512fdc6da7bfb30ed2f6f36bf53f473a967"
+      },
+      "rows": [
+        {
+          "reference_id": "CA-demerger_or_spin_off-05",
+          "ticker": "SITC",
+          "announcement_date": "2024-07-30",
+          "action_type": "DEMERGER_OR_SPIN_OFF",
+          "action_type_reported": false,
+          "predicted_action_types": [
+            "STOCK_SPLIT_REVERSE"
+          ],
+          "agent_status": "REVIEW_REQUIRED",
+          "stop_reason": "guardrail_passed",
+          "guardrail_ok": true,
+          "guardrail_errors": [],
+          "guardrail_warnings": [
+            {
+              "code": "value_not_numeric",
+              "field": "split_ratio"
+            }
+          ],
+          "tools_used": [
+            "list_documents",
+            "read_document",
+            "get_action_contract"
+          ],
+          "steps": 6,
+          "model_calls": 6,
+          "tool_calls": 4,
+          "usage": {
+            "input_tokens": 39688,
+            "output_tokens": 1795,
+            "elapsed_s": 40.54
+          },
+          "evaluated_events_source": "validated_events",
+          "agent": {
+            "completeness_group": "C",
+            "event_found": false,
+            "value_hits": 0,
+            "value_total": 2,
+            "value_accuracy": 0.0,
+            "status_hits": 4,
+            "status_total": 6,
+            "status_accuracy": 0.6666666666666666,
+            "fabricated_fields": 0,
+            "mismatched_fields": {
+              "child_ticker": {
+                "gt_status": "PRESENT",
+                "gt_value": "CURB",
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              },
+              "parent_identity": {
+                "gt_status": "PRESENT",
+                "gt_value": {
+                  "ticker": "SITC",
+                  "name": "SITE Centers Corp.  (SITC, SITC-PA)  (CIK 0000894315)",
+                  "cik": "0000894315"
+                },
+                "predicted_status": "NOT_DISCLOSED_AT_ANNOUNCEMENT",
+                "predicted_value": null,
+                "value_ok": false,
+                "status_ok": false
+              }
+            }
+          },
+          "baseline_mini": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 2,
+            "value_total": 2,
+            "value_accuracy": 1.0,
+            "status_hits": 6,
+            "status_total": 6,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          },
+          "baseline_sol": {
+            "reported_in_eval": true,
+            "completeness_group": "B",
+            "event_found": true,
+            "value_hits": 2,
+            "value_total": 2,
+            "value_accuracy": 1.0,
+            "status_hits": 6,
+            "status_total": 6,
+            "status_accuracy": 1.0,
+            "fabricated_fields": 0,
+            "mismatched_fields": {}
+          }
+        }
+      ]
+    }
+  ]
+}
